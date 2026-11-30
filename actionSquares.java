@@ -43,6 +43,13 @@ public class actionSquares extends square {
         return amount;
     }
 
-    actionSquares(){
+
+    /**
+     * Gets the board position of this square.
+     *
+     * @return the position
+     */
+    public int getPosition() {
+        return position;
     }
 }

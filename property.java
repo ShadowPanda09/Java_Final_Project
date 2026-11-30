@@ -21,10 +21,6 @@ public class property extends square{
         this.houseCost = houseCost;
     }
 
-    public void tradeProperty(player newOwner){
-        this.owner = newOwner;
-    }
-
     public player getOwner() {
         return owner;
     }
@@ -106,12 +102,3 @@ public class property extends square{
     }
     
 }
-
-
-/*
-to-do:
-getters and setters docs
-buying
-set owner
-changing level
-*/

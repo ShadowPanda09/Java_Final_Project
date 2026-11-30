@@ -33,6 +33,16 @@ public class actionSquares extends square {
         return actionType;
     }
 
+
+    /**
+     * Gets the dollar amount for the specific square.
+     *
+     * @return the amount
+     */
+    public int getAmount() {
+        return amount;
+    }
+
     actionSquares(){
     }
 }

@@ -23,6 +23,16 @@ public class actionSquares extends square {
         this.amount = amount;
     }
 
+
+    /**
+     * Gets the action type of this square.
+     *
+     * @return the action type
+     */
+    public String getActionType() {
+        return actionType;
+    }
+
     actionSquares(){
     }
 }

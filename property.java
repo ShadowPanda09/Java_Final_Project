@@ -101,5 +101,13 @@ public class property extends square{
     public void setHouseCost(int houseCost) {
         this.houseCost = houseCost;
     }
+
+    public boolean isMortgaged() {
+        return isMortgaged;
+    }
+
+    public void setMortgaged(boolean isMortgaged) {
+        this.isMortgaged = isMortgaged;
+    }
     
 }

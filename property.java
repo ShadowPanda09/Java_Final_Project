@@ -101,4 +101,8 @@ public class property extends square{
         this.houseCost = houseCost;
     }
     
+
+    public void tradeProperty(player owner){
+        this.owner = owner;
+    }
 }

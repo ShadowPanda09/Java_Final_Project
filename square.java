@@ -61,4 +61,19 @@ public abstract class square {
     public void setName(String name) {
         this.name = name;
     }
+
+    /**
+     * Defines what happens when a player lands on this square.
+     * Subclasses should override this
+     *
+     * @param p the player who landed on the square
+     */
+    public void landOn(player p) {
+        System.out.println(p.getName() + " landed on " + (name.isEmpty() ? "position " + position : name));
+    }
+
+    @Override
+    public String toString() {
+        return "Position " + position + ": " + (name.isEmpty() ? type : name + " (" + type + ")");
+    }
 }

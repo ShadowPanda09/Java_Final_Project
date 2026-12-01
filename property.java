@@ -110,4 +110,8 @@ public class property extends square{
         this.isMortgaged = isMortgaged;
     }
     
+
+    public void tradeProperty(player owner){
+        this.owner = owner;
+    }
 }

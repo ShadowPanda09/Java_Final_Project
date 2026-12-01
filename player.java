@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.util.Scanner;
 
 public class player {
 
@@ -88,13 +89,6 @@ public class player {
         this.name = name;
     }
 
-    public void purchaseProperty(property property){
-        if (money > property.getCost()){
-            money -= property.getCost();
-            properties.add(property);
-        }
-    }
-
     public boolean checkBankrupt(){
 
         if (this.money < 0){
@@ -128,6 +122,50 @@ public class player {
             }
         } else{
             doubles = 0;
+        }
+    }
+
+    public void tradeProp(player player, property property){
+        property.tradeProperty(player);
+        player.getProperties().add(property);
+        properties.remove(property);
+    }
+
+    public void tradeMoney(player player, int num){
+        if(this.money - num > 0){
+            player.setMoney(player.getMoney() + num);
+            this.money -= num;
+        }
+    }
+
+    public void levelUpProperty(property property, int num){
+        if(property.getHouseCost() < money){
+            property.setLevel(property.getLevel() + num);
+            money -= property.getHouseCost();
+        }
+    }
+
+    public void mortgageProperty(property property){
+        property.setMortgaged(true);
+        money += property.getMortgage();
+    }
+
+    public void purchaseProperty(property property){
+        if (money > property.getCost()){
+            money -= property.getCost();
+            properties.add(property);
+        }
+    }
+
+    public void payRent(int rent, player owner){
+        if(rent > money){
+            //while money < rent, mortgage
+            owner.setMoney(owner.getMoney() + money);
+            money = 0;
+            bankrupt = true;
+        } else{
+            money -= rent;
+            owner.setMoney(owner.getMoney() + rent);
         }
     }
 }

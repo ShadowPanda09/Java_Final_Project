@@ -27,4 +27,14 @@ public abstract class square {
         this.position = position;
         this.name = name;
     }
+
+/**
+     * Overloaded constructor for squares without a name yet.
+     *
+     * @param type     the category of square
+     * @param position the 0-39 index of the square on the board
+     */
+    public square(String type, int position) {
+        this(type, position, "");
+    }
 }

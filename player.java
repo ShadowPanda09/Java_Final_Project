@@ -103,4 +103,31 @@ public class player {
 
         return bankrupt;
     }
+
+    public int rollDie(){
+        return (int)(Math.random() * 6 + 1);
+    }
+    
+    public void Move(){
+        int die1 = this.rollDie();
+        int die2 = this.rollDie();
+        int move = die1 + die2;
+        position = (position + move)%40;
+        System.out.println("You rolled a " + move + "\nYour new position is " + position);
+        if(die1 == die2){
+            doubles++;
+            System.out.println("WOW! You rolled doubles! This is your " + doubles + " time rolling doubles in a row");
+            if(doubles == 3){
+                doubles = 0;
+                position = 10;
+                inJail = true;
+                System.out.println("Uh Oh. Three in a row means YOU'RE GOING TO JAIL!");
+            } else{
+                System.out.println("Roll again!");
+                this.Move();
+            }
+        } else{
+            doubles = 0;
+        }
+    }
 }

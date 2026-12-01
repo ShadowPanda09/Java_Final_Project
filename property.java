@@ -10,6 +10,7 @@ public class property extends square{
     private int mortgage;
     private int position;
     private int houseCost;
+    private boolean isMortgaged = false;
 
     public property(int position, int cost, String color, int[] posRent, int curRent, int mortgage, int houseCost){
         this.position = position;

@@ -19,7 +19,7 @@ public class main {
         System.out.println(" ");
 
 
-      
+        // Error handling
         if (playerCount > 4 || playerCount < 2) {
             System.out.println("*-----------------------------*");
             System.out.println("-------------ERROR------------");
@@ -29,28 +29,28 @@ public class main {
         }
 
         // Entering Player Names //
-         System.out.println("*-----------------------------*");
+        System.out.println("*-----------------------------*");
         System.out.println("*-----------------------------*");
         System.out.println("---------PLAYER NAMES---------");
         System.out.println("*-----------------------------*");
         System.out.println("*-----------------------------*");
         System.out.println(" ");
-      
-          if (playerCount == 4) {
-        
-           System.out.print("Enter Player 1's Name: ");
-           String name1 = input.next();
-           p1 = new player(name1);
-           System.out.println("*-----------------------------*");
-           System.out.println(" ");
-           System.out.println(" ");
-        
-            System.out.print("Enter Player 2's Name: ");
-            String name2 = input.next();
-            p2 = new player(name2);
-            System.out.println("*-----------------------------*");
-            System.out.println(" ");
-            System.out.println(" ");
+
+        System.out.print("Enter Player 1's Name: ");
+        String name1 = input.next();
+        p1 = new player(name1);
+        System.out.println("*-----------------------------*");
+        System.out.println(" ");
+        System.out.println(" ");
+            
+        System.out.print("Enter Player 2's Name: ");
+        String name2 = input.next();
+        p2 = new player(name2);
+        System.out.println("*-----------------------------*");
+        System.out.println(" ");
+        System.out.println(" ");
+
+        if (playerCount == 3) {
             
             System.out.print("Enter Player 3's Name: ");
             String name3 = input.next();
@@ -58,6 +58,9 @@ public class main {
             System.out.println("*-----------------------------*");
             System.out.println(" ");
             System.out.println(" ");
+        }
+      
+          if (playerCount == 4) {
             
             System.out.print("Enter Player 4's Name: ");
             String name4 = input.next();
@@ -67,51 +70,57 @@ public class main {
             System.out.println(" ");
         }
 
-        else if (playerCount == 3) {
-            
-            System.out.print("Enter Player 1's Name: ");
-            String name1 = input.next();
-            p1 = new player(name1);
-            System.out.println("*-----------------------------*");
-            System.out.println(" ");
-            System.out.println(" ");
-            
-            System.out.print("Enter Player 2's Name: ");
-            String name2 = input.next();
-            p2 = new player(name2);
-            System.out.println("*-----------------------------*");
-            System.out.println(" ");
-            System.out.println(" ");
-            
-            System.out.print("Enter Player 3's Name: ");
-            String name3 = input.next();
-            p3 = new player(name3);
-            System.out.println("*-----------------------------*");
-            System.out.println(" ");
-            System.out.println(" ");
-        }
-
-        else if (playerCount == 2) {
-            
-            System.out.print("Enter Player 1's Name: ");
-            String name1 = input.next();
-            p1 = new player(name1);
-            System.out.println("*-----------------------------*");
-            System.out.println(" ");
-            System.out.println(" ");
-            
-            System.out.print("Enter Player 2's Name: ");
-            String name2 = input.next();
-            p2 = new player(name2);
-            System.out.println("*-----------------------------*");
-            System.out.println(" ");
-            System.out.println(" ");
-        }
+        
 
       
 
       // Rolling the Dice //
-      if (playerCount == 4)
+        System.out.println("*-----------------------------*");
+        System.out.println("*-----------------------------*");
+        System.out.println("-----------DICE ROLL----------");
+        System.out.println("*-----------------------------*");
+        System.out.println("*-----------------------------*");
+        System.out.println(" ");
+
+        int roll1 = p1.rollDie() + p1.rollDie();
+        System.out.println(p1.getName() + " rolled a: " + roll1);
+
+        int roll2 = p2.rollDie() + p2.rollDie();
+        System.out.println(p2.getName() + " rolled a: " + roll2);
+
+        int highestRoll = roll1;
+        player firstPlayer = p1;
+
+        if (roll2 > highestRoll) {
+            highestRoll = roll2;
+            firstPlayer = p2;
+        }
+
+        if (playerCount == 3) {
+            int roll3 = p3.rollDie() + p3.rollDie();
+            System.out.println(p3.getName() + " rolled a: " + roll3);
+
+            if (roll3 > highestRoll) {
+                highestRoll = roll3;
+                firstPlayer = p3;
+            }
+        }
+
+        if (playerCount == 4) {
+            int roll4 = p4.rollDie() + p4.rollDie();
+            System.out.println(p4.getName() + " rolled a: " + roll4);
+
+            if (roll4 > highestRoll) {
+                highestRoll = roll4;
+                firstPlayer = p4;
+            }
+        }
+
+        System.out.println("*-----------------------------*");
+        System.out.println(firstPlayer.getName() + " rolled the highest with a number of " + highestRoll + "! \n They will start first.");
+        System.out.println("*-----------------------------*");
+        System.out.println(" ");
+        System.out.println(" ");
 
       input.close();
     }

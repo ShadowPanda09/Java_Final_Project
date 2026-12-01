@@ -127,6 +127,7 @@ public class player {
 
     public void tradeProp(player player, property property){
         property.tradeProperty(player);
+        player.getProperties().add(property);
         properties.remove(property);
     }
 

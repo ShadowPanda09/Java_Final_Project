@@ -65,7 +65,11 @@ public class main {
         while(!User.isBankrupt()){
             User.Move();
             for(int i = 0; i < board.size(); i++){
-                
+                if(board.get(i).getPosition() == User.getPosition()){
+                    if (board.get(i) instanceof property){
+                        
+                    }
+                }
             }
         }
     }

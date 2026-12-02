@@ -3,23 +3,15 @@ public class property extends square{
     private player owner;
     private int cost;
     private int curRent;
-    private int[] posRent =  new int[7];
-    private String color;
+    private int[] posRent;
     private boolean monopoly;
-    private int level;
     private int mortgage;
     private int position;
-    private int houseCost;
     private boolean isMortgaged = false;
 
-    public property(int position, int cost, String color, int[] posRent, int curRent, int mortgage, int houseCost){
-        this.position = position;
-        this.cost = cost;
-        this.color = color;
-        this.posRent = posRent;
-        this.curRent = curRent;
-        this.mortgage = mortgage;
-        this.houseCost = houseCost;
+    public property() {
+        this.type = "Property";
+        this.position = 0;
     }
 
     public player getOwner() {
@@ -54,28 +46,12 @@ public class property extends square{
         this.posRent = posRent;
     }
 
-    public String getColor() {
-        return color;
-    }
-
-    public void setColor(String color) {
-        this.color = color;
-    }
-
     public boolean isMonopoly() {
         return monopoly;
     }
 
     public void setMonopoly(boolean monopoly) {
         this.monopoly = monopoly;
-    }
-
-    public int getLevel() {
-        return level;
-    }
-
-    public void setLevel(int level) {
-        this.level = level;
     }
 
     public int getMortgage() {
@@ -92,14 +68,6 @@ public class property extends square{
 
     public void setPosition(int position) {
         this.position = position;
-    }
-
-    public int getHouseCost() {
-        return houseCost;
-    }
-
-    public void setHouseCost(int houseCost) {
-        this.houseCost = houseCost;
     }
 
     public boolean isMortgaged() {

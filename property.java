@@ -114,4 +114,15 @@ public class property extends square{
     public void tradeProperty(player owner){
         this.owner = owner;
     }
+
+    
 }
+
+
+/*
+to-do:
+getters and setters docs
+buying
+set owner
+changing level
+*/

@@ -102,7 +102,7 @@ public class player {
         return (int)(Math.random() * 6 + 1);
     }
     
-    public void Move(){
+    public boolean Move(){
         int die1 = this.rollDie();
         int die2 = this.rollDie();
         int move = die1 + die2;
@@ -118,11 +118,12 @@ public class player {
                 System.out.println("Uh Oh. Three in a row means YOU'RE GOING TO JAIL!");
             } else{
                 System.out.println("Roll again!");
-                this.Move();
+                return true;
             }
         } else{
             doubles = 0;
         }
+        return false;
     }
 
     public void tradeProp(player player, property property){
@@ -138,7 +139,7 @@ public class player {
         }
     }
 
-    public void levelUpProperty(property property, int num){
+    public void levelUpProperty(colorproperty property, int num){
         if(property.getHouseCost() < money){
             property.setLevel(property.getLevel() + num);
             money -= property.getHouseCost();
@@ -154,6 +155,9 @@ public class player {
         if (money > property.getCost()){
             money -= property.getCost();
             properties.add(property);
+            property.setOwner(this);
+        } else{
+            System.out.print("You don't have enough money for that. You have " + money + " dollars");
         }
     }
 
@@ -168,4 +172,6 @@ public class player {
             owner.setMoney(owner.getMoney() + rent);
         }
     }
+
+    
 }

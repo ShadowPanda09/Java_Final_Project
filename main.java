@@ -136,7 +136,6 @@ public class main {
         System.out.println(" ");
         System.out.println(" ");
 
-      input.close();
         actionSquares goSquare = new actionSquares(0, "Go", 200);
         colorproperty mediterraneanAvenue = new colorproperty(1, 60, "Brown", new int[] {2, 4, 10, 30, 90, 160, 250}, 2, 30, 50, "Mediterranean Avenue");
         actionSquares communityChestOne= new actionSquares(2, "Community Chest", 0);
@@ -180,31 +179,52 @@ public class main {
 
         ArrayList<square> board = new ArrayList<>();
         board.add(goSquare); board.add(mediterraneanAvenue); board.add(communityChestOne); board.add(balticAvenue); board.add(incomeTax);
-        //board.add(readingRailroad);
+        board.add(readingRailroad);
         board.add(orientalAvenue); board.add(chanceOne); board.add(vermontAvenue); board.add(connecticutAvenue); board.add(jailSquare);
-        board.add(stCharlesPlace); //board.add(electric); 
+        board.add(stCharlesPlace); board.add(electricCompany); 
         board.add(statesAvenue); board.add(virginiaAvenue);
-        //board.add(pennsylvaniaRailroad);
+        board.add(pennsylvaniaRailroad);
         board.add(stJamesPlace); board.add(communityChestTwo); board.add(tennesseeAvenue); board.add(newYorkAvenue); board.add(freeParking);
         board.add(kentuckyAvenue); board.add(chanceTwo); board.add(indianaAvenue); board.add(illinoisAvenue); 
-        //board.add(railroad3);
-        board.add(atlanticAvenue); board.add(ventnorAvenue); //board.add(water); 
+        board.add(bAndoRailroad);
+        board.add(atlanticAvenue); board.add(ventnorAvenue); board.add(waterWorks); 
         board.add(marvinGardens); board.add(goToJail);
         board.add(pacificAvenue); board.add(northCarolinaAvenue); board.add(communityChestThree); board.add(pennsylvaniaAvenue); 
-        //board.add(railroad4);
+        board.add(shortLineRailroad);
         board.add(chanceThree); board.add(parkPlace); board.add(luxuryTax); board.add(boardwalk);
         
 
-
-        while(!User.isBankrupt()){
-            User.Move();
-            for(int i = 0; i < board.size(); i++){
-                if(board.get(i).getPosition() == User.getPosition()){
-                    if (board.get(i) instanceof property){
-                        
+        try{
+            while(!User.isBankrupt()){
+                boolean again = User.Move();
+                for(int i = 0; i < board.size(); i++){
+                    if(board.get(i).getPosition() == User.getPosition()){
+                        if (board.get(i) instanceof property){
+                            property currentProperty = (property)(board.get(i));
+                            if(currentProperty.getOwner() == null){
+                                System.out.print("Would you like to purchase " + currentProperty.getName() + " for " + currentProperty.getCost() + " dollars?");
+                                if(input.next().equals( "Y")){
+                                    User.purchaseProperty(currentProperty);
+                                    System.out.println("You bought " + currentProperty.getName() + ". You now have " + User.getMoney() + " dollars left.");
+                                }
+                            } else{
+                                User.payRent(currentProperty.getCurRent(), currentProperty.getOwner());
+                            }
+                        }
+                        else{
+                            actionSquares currentSquare = (actionSquares)board.get(i);
+                            if(currentSquare.getActionType() == "Tax"){
+                                User.setMoney(User.getMoney() - currentSquare.getAmount());
+                            }
+                        }
                     }
                 }
+                if (again){
+                    continue;
+                }
+
             }
+        } catch (Exception e){
         }
     }
 }

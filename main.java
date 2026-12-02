@@ -1,9 +1,9 @@
 import java.util.Scanner;
+import java.util.ArrayList;
 
 public class main {
     public static void main(String[] args) {
-        player User = new player("User");
-        player p1 = null;
+        player User = null;
         player p2 = null;
         player p3 = null;
         player p4 = null;
@@ -38,7 +38,7 @@ public class main {
 
         System.out.print("Enter Player 1's Name: ");
         String name1 = input.next();
-        p1 = new player(name1);
+        User = new player(name1);
         System.out.println("*-----------------------------*");
         System.out.println(" ");
         System.out.println(" ");
@@ -82,14 +82,14 @@ public class main {
         System.out.println("*-----------------------------*");
         System.out.println(" ");
 
-        int roll1 = p1.rollDie() + p1.rollDie();
-        System.out.println(p1.getName() + " rolled a: " + roll1);
+        int roll1 = User.rollDie() + User.rollDie();
+        System.out.println(User.getName() + " rolled a: " + roll1);
 
         int roll2 = p2.rollDie() + p2.rollDie();
         System.out.println(p2.getName() + " rolled a: " + roll2);
 
         int highestRoll = roll1;
-        player firstPlayer = p1;
+        player firstPlayer = User;
 
         if (roll2 > highestRoll) {
             highestRoll = roll2;
@@ -123,5 +123,45 @@ public class main {
         System.out.println(" ");
 
       input.close();
+        actionSquares goSquare = new actionSquares(0, "Go", 200);
+        property mediterraneanAvenue = new property(1, 60, "Brown", new int[] {2, 4, 10, 30, 90, 160, 250}, 2, 30, 50);
+        actionSquares communityChestOne= new actionSquares(2, "Community Chest", 0);
+        property balticAvenue = new property(3, 60, "Brown", new int[] {4, 8, 20, 60, 180, 320, 450}, 4, 30, 50);
+        actionSquares incomeTax = new actionSquares(4, "Tax", 200);
+        //reading rail road
+        property orientalAvenue = new property(6, 100, "Light Blue", new int[] {6, 12, 30, 90, 270, 400, 550}, 6, 50, 50);
+        actionSquares chanceOne = new actionSquares(7, "Chance", 0);
+        property vermontAvenue = new property(8, 100, "Light Blue", new int[] {6, 12, 30, 90, 270, 400, 550}, 6, 50, 50);
+        property connecticutAvenue = new property(9, 120, "Light Blue", new int[] {8, 16, 40, 100, 300, 450, 600}, 8, 60, 50);
+        actionSquares jailSquare = new actionSquares(10, "Jail", 0);
+        property stCharlesPlace = new property(11, 140, "Pink", new int[] {10, 20, 50, 150, 450, 625, 750}, 10, 70, 100);
+        //electric company
+        property statesAvenue = new property(13, 140, "Pink", new int[] {10, 20, 50, 150, 450, 625, 750}, 10, 70, 100);
+        property virginiaAvenue = new property(14, 160, "Pink", new int[] {12, 24, 60, 180, 500, 700, 900}, 12, 80, 100);
+        //pennsylvania railroad
+        property stJamesPlace = new property(16, 180, "Orange", new int[] {14, 28, 70, 200, 550, 750, 950}, 14, 90, 100);
+        actionSquares communityChestTwo = new actionSquares(17, "Community Chest", 0);
+        property tennesseeAvenue = new property(18, 180, "Orange", new int[] {14, 28, 70, 200, 550, 750, 950}, 14, 90, 100);
+        property newYorkAvenue = new property(19, 200, "Orange", new int[] {16, 32, 80, 220, 600, 800, 1000}, 16, 100, 100);
+        actionSquares freeParking = new actionSquares(20, "Free Parking", 0);
+        property kentuckyAvenue = new property(21, 220, "Red", new int[] {18, 36, 90, 250, 700, 875, 1050}, 18, 110, 150);
+        actionSquares chanceTwo = new actionSquares(22, "Chance", 0);
+        property indianaAvenue = new property(23, 220, "Red", new int[] {18, 36, 90, 250, 700, 875, 1050}, 18, 110, 150);
+        property illinoisAvenue = new property(24, 240, "Red", new int[] {20, 40, 100, 300, 750, 925, 1100}, 20, 120, 150);
+        //b&o railroad
+        property atlanticAvenue = new property(26, 260, "Yellow", new int[] {22, 44, 110, 330, 800, 975, 1150}, 22, 130, 150);
+        property ventnorAvenue = new property(27, 260, "Yellow", new int[] {22, 44, 110, 330, 800, 975, 1150}, 22, 130, 150);
+        //water works square
+        property marvinGardens = new property(29, 280, "Yellow", new int[] {24, 48, 120, 360, 850, 1025, 1200}, 24, 140, 150);
+        actionSquares goToJail = new actionSquares(30, "Go To Jail", 0);
+        property pacificAvenue = new property(31, 300, "Green", new int[] {26, 52, 130, 390, 900, 1100, 1275}, 26, 150, 200);
+        property northCarolinaAvenue = new property(32, 300, "Green", new int[] {26, 52, 130, 390, 900, 1100, 1275}, 26, 150, 200);
+        actionSquares communityChestThree = new actionSquares(33, "Community Chest", 0);
+        property pennsylvaniaAvenue = new property(34, 320, "Green", new int[] {28, 56, 150, 450, 1000, 1200, 1400}, 28, 160, 200);
+        //short line railroad
+        actionSquares chanceThree = new actionSquares(36, "Chance", 0);
+        property parkPlace = new property(37, 350, "Dark Blue", new int[] {35, 70, 175, 500, 1100, 1300, 1500}, 35, 175, 200);
+        actionSquares luxuryTax = new actionSquares(38, "Tax", 100);
+        property boardwalk = new property(39, 400, "Dark Blue", new int[] {50, 100, 200, 600, 1400, 1700, 2000}, 50, 200, 200);
     }
 }

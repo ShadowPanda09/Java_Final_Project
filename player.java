@@ -139,7 +139,7 @@ public class player {
         }
     }
 
-    public void levelUpProperty(property property, int num){
+    public void levelUpProperty(colorproperty property, int num){
         if(property.getHouseCost() < money){
             property.setLevel(property.getLevel() + num);
             money -= property.getHouseCost();

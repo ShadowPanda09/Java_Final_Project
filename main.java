@@ -1,8 +1,143 @@
+import java.util.Scanner;
 import java.util.ArrayList;
 
 public class main {
     public static void main(String[] args) {
-        player User = new player("User");
+        player User = null;
+        player p2 = null;
+        player p3 = null;
+        player p4 = null;
+        property Boardwalk = new property(39, 500, "Dark Blue", new int[] {50, 100, 200, 600, 1400, 1700, 2000}, 50, 200, 200);
+        Scanner input = new Scanner(System.in);
+        System.out.println("*-----------------------------*");
+        System.out.println("--------M O N O P O L Y--------");
+        System.out.println("*-----------------------------*");
+        System.out.print("Enter number of players (up to 4): ");
+        int playerCount = input.nextInt();
+        System.out.println("*-----------------------------*");
+        System.out.println(" ");
+        System.out.println(" ");
+
+
+        // Error handling
+        if (playerCount > 4 || playerCount < 2) {
+            System.out.println("*-----------------------------*");
+            System.out.println("-------------ERROR------------");
+            System.out.println("*-----------------------------*");
+            System.out.print("Number of Players must be between 2-4");
+            return;
+        }
+
+        // Entering Player Names //
+        System.out.println("*-----------------------------*");
+        System.out.println("*-----------------------------*");
+        System.out.println("---------PLAYER NAMES---------");
+        System.out.println("*-----------------------------*");
+        System.out.println("*-----------------------------*");
+        System.out.println(" ");
+
+        System.out.print("Enter Player 1's Name: ");
+        String name1 = input.next();
+        User = new player(name1);
+        System.out.println("*-----------------------------*");
+        System.out.println(" ");
+        System.out.println(" ");
+            
+        System.out.print("Enter Player 2's Name: ");
+        String name2 = input.next();
+        p2 = new player(name2);
+        System.out.println("*-----------------------------*");
+        System.out.println(" ");
+        System.out.println(" ");
+
+        if (playerCount == 3) {
+            
+            System.out.print("Enter Player 3's Name: ");
+            String name3 = input.next();
+            p3 = new player(name3);
+            System.out.println("*-----------------------------*");
+            System.out.println(" ");
+            System.out.println(" ");
+        }
+      
+        else if (playerCount == 4) {
+
+            System.out.print("Enter Player 3's Name: ");
+            String name3 = input.next();
+            p3 = new player(name3);
+            System.out.println("*-----------------------------*");
+            System.out.println(" ");
+            System.out.println(" ");
+            
+            System.out.print("Enter Player 4's Name: ");
+            String name4 = input.next();
+            p4 = new player(name4);
+            System.out.println("*-----------------------------*");
+            System.out.println(" ");
+            System.out.println(" ");
+        }
+
+        
+
+      
+
+      // Rolling the Dice //
+        System.out.println("*-----------------------------*");
+        System.out.println("*-----------------------------*");
+        System.out.println("-----------DICE ROLL----------");
+        System.out.println("*-----------------------------*");
+        System.out.println("*-----------------------------*");
+        System.out.println(" ");
+
+        int roll1 = User.rollDie() + User.rollDie();
+        System.out.println(User.getName() + " rolled a: " + roll1);
+
+        int roll2 = p2.rollDie() + p2.rollDie();
+        System.out.println(p2.getName() + " rolled a: " + roll2);
+
+        int highestRoll = roll1;
+        player firstPlayer = User;
+
+        if (roll2 > highestRoll) {
+            highestRoll = roll2;
+            firstPlayer = p2;
+        }
+
+        if (playerCount == 3) {
+            int roll3 = p3.rollDie() + p3.rollDie();
+            System.out.println(p3.getName() + " rolled a: " + roll3);
+
+            if (roll3 > highestRoll) {
+                highestRoll = roll3;
+                firstPlayer = p3;
+            }
+        }
+
+        else if (playerCount == 4) {
+            int roll3 = p3.rollDie() + p3.rollDie();
+            System.out.println(p3.getName() + " rolled a: " + roll3);
+
+            if (roll3 > highestRoll) {
+                highestRoll = roll3;
+                firstPlayer = p3;
+            }
+
+            int roll4 = p4.rollDie() + p4.rollDie();
+            System.out.println(p4.getName() + " rolled a: " + roll4);
+
+            if (roll4 > highestRoll) {
+                highestRoll = roll4;
+                firstPlayer = p4;
+            }
+        }
+
+        System.out.println("*-----------------------------*");
+        System.out.println(firstPlayer.getName() + " rolled the highest with a number of " + highestRoll + "! \n They will start first.");
+        System.out.println("*-----------------------------*");
+        System.out.println(" ");
+        System.out.println(" ");
+
+      input.close();
         actionSquares goSquare = new actionSquares(0, "Go", 200);
         property mediterraneanAvenue = new property(1, 60, "Brown", new int[] {2, 4, 10, 30, 90, 160, 250}, 2, 30, 50);
         actionSquares communityChestOne= new actionSquares(2, "Community Chest", 0);
@@ -43,5 +178,34 @@ public class main {
         property parkPlace = new property(37, 350, "Dark Blue", new int[] {35, 70, 175, 500, 1100, 1300, 1500}, 35, 175, 200);
         actionSquares luxuryTax = new actionSquares(38, "Tax", 100);
         property boardwalk = new property(39, 400, "Dark Blue", new int[] {50, 100, 200, 600, 1400, 1700, 2000}, 50, 200, 200);
+
+        ArrayList<square> board = new ArrayList<>();
+        board.add(goSquare); board.add(mediterraneanAvenue); board.add(communityChestOne); board.add(balticAvenue); board.add(incomeTax);
+        //board.add(readingRailroad);
+        board.add(orientalAvenue); board.add(chanceOne); board.add(vermontAvenue); board.add(connecticutAvenue); board.add(jailSquare);
+        board.add(stCharlesPlace); //board.add(electric); 
+        board.add(statesAvenue); board.add(virginiaAvenue);
+        //board.add(pennsylvaniaRailroad);
+        board.add(stJamesPlace); board.add(communityChestTwo); board.add(tennesseeAvenue); board.add(newYorkAvenue); board.add(freeParking);
+        board.add(kentuckyAvenue); board.add(chanceTwo); board.add(indianaAvenue); board.add(illinoisAvenue); 
+        //board.add(railroad3);
+        board.add(atlanticAvenue); board.add(ventnorAvenue); //board.add(water); 
+        board.add(marvinGardens); board.add(goToJail);
+        board.add(pacificAvenue); board.add(northCarolinaAvenue); board.add(communityChestThree); board.add(pennsylvaniaAvenue); 
+        //board.add(railroad4);
+        board.add(chanceThree); board.add(parkPlace); board.add(luxuryTax); board.add(boardwalk);
+        
+
+
+        while(!User.isBankrupt()){
+            User.Move();
+            for(int i = 0; i < board.size(); i++){
+                if(board.get(i).getPosition() == User.getPosition()){
+                    if (board.get(i) instanceof property){
+                        
+                    }
+                }
+            }
+        }
     }
 }

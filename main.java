@@ -190,6 +190,7 @@ public class main {
                                 System.out.print("Would you like to purchase " + currentProperty.getName() + " for " + currentProperty.getCost() + " dollars?");
                                 if(input.next() == "Y"){
                                     User.purchaseProperty(currentProperty);
+                                    System.out.println("You bought " + currentProperty.getName() + ". You now have " + User.getMoney() + " dollars left.");
                                 }
                             } else{
                                 User.payRent(currentProperty.getCurRent(), currentProperty.getOwner());

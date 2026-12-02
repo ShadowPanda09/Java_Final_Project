@@ -163,5 +163,34 @@ public class main {
         property parkPlace = new property(37, 350, "Dark Blue", new int[] {35, 70, 175, 500, 1100, 1300, 1500}, 35, 175, 200);
         actionSquares luxuryTax = new actionSquares(38, "Tax", 100);
         property boardwalk = new property(39, 400, "Dark Blue", new int[] {50, 100, 200, 600, 1400, 1700, 2000}, 50, 200, 200);
+
+        ArrayList<square> board = new ArrayList<>();
+        board.add(goSquare); board.add(mediterraneanAvenue); board.add(communityChestOne); board.add(balticAvenue); board.add(incomeTax);
+        //board.add(readingRailroad);
+        board.add(orientalAvenue); board.add(chanceOne); board.add(vermontAvenue); board.add(connecticutAvenue); board.add(jailSquare);
+        board.add(stCharlesPlace); //board.add(electric); 
+        board.add(statesAvenue); board.add(virginiaAvenue);
+        //board.add(pennsylvaniaRailroad);
+        board.add(stJamesPlace); board.add(communityChestTwo); board.add(tennesseeAvenue); board.add(newYorkAvenue); board.add(freeParking);
+        board.add(kentuckyAvenue); board.add(chanceTwo); board.add(indianaAvenue); board.add(illinoisAvenue); 
+        //board.add(railroad3);
+        board.add(atlanticAvenue); board.add(ventnorAvenue); //board.add(water); 
+        board.add(marvinGardens); board.add(goToJail);
+        board.add(pacificAvenue); board.add(northCarolinaAvenue); board.add(communityChestThree); board.add(pennsylvaniaAvenue); 
+        //board.add(railroad4);
+        board.add(chanceThree); board.add(parkPlace); board.add(luxuryTax); board.add(boardwalk);
+        
+
+
+        while(!User.isBankrupt()){
+            User.Move();
+            for(int i = 0; i < board.size(); i++){
+                if(board.get(i).getPosition() == User.getPosition()){
+                    if (board.get(i) instanceof property){
+                        
+                    }
+                }
+            }
+        }
     }
 }

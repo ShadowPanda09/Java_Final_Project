@@ -60,7 +60,14 @@ public class main {
             System.out.println(" ");
         }
       
-          if (playerCount == 4) {
+        else if (playerCount == 4) {
+
+            System.out.print("Enter Player 3's Name: ");
+            String name3 = input.next();
+            p3 = new player(name3);
+            System.out.println("*-----------------------------*");
+            System.out.println(" ");
+            System.out.println(" ");
             
             System.out.print("Enter Player 4's Name: ");
             String name4 = input.next();
@@ -106,7 +113,15 @@ public class main {
             }
         }
 
-        if (playerCount == 4) {
+        else if (playerCount == 4) {
+            int roll3 = p3.rollDie() + p3.rollDie();
+            System.out.println(p3.getName() + " rolled a: " + roll3);
+
+            if (roll3 > highestRoll) {
+                highestRoll = roll3;
+                firstPlayer = p3;
+            }
+
             int roll4 = p4.rollDie() + p4.rollDie();
             System.out.println(p4.getName() + " rolled a: " + roll4);
 

@@ -1,5 +1,6 @@
 public class railroadproperty extends property {
     private String type = "Railroad Property";
+    private String name;
     private player owner;
     private int cost;
     private int curRent;
@@ -9,11 +10,12 @@ public class railroadproperty extends property {
     private int position;
     private boolean isMortgaged = false;
 
-    public railroadproperty(int position, int cost, int[] posRent, int curRent, int mortgage){
+    public railroadproperty(int position, int cost, int[] posRent, int curRent, int mortgage, String name){
         this.position = position;
         this.cost = cost;
         this.posRent = posRent;
         this.curRent = curRent;
         this.mortgage = mortgage;
+        this.name = name;
     }
 }

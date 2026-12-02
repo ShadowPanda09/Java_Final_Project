@@ -1,5 +1,6 @@
 public class colorproperty extends property {
     private String type = "Color Property";
+    private String name;
     private player owner;
     private int cost;
     private int curRent;
@@ -12,7 +13,7 @@ public class colorproperty extends property {
     private int houseCost;
     private boolean isMortgaged = false;
 
-    public colorproperty(int position, int cost, String color, int[] posRent, int curRent, int mortgage, int houseCost){
+    public colorproperty(int position, int cost, String color, int[] posRent, int curRent, int mortgage, int houseCost, String name){
         this.position = position;
         this.cost = cost;
         this.color = color;
@@ -20,14 +21,7 @@ public class colorproperty extends property {
         this.curRent = curRent;
         this.mortgage = mortgage;
         this.houseCost = houseCost;
-    }
-
-    public int[] getPosRent() {
-        return posRent;
-    }
-
-    public void setPosRent(int[] posRent) {
-        this.posRent = posRent;
+        this.name = name;
     }
 
     public String getColor() {

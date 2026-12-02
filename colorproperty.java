@@ -14,14 +14,9 @@ public class colorproperty extends property {
     private boolean isMortgaged = false;
 
     public colorproperty(int position, int cost, String color, int[] posRent, int curRent, int mortgage, int houseCost, String name){
-        this.position = position;
-        this.cost = cost;
+        super(position, cost, posRent, curRent, mortgage, name);
         this.color = color;
-        this.posRent = posRent;
-        this.curRent = curRent;
-        this.mortgage = mortgage;
         this.houseCost = houseCost;
-        this.name = name;
     }
 
     public String getColor() {

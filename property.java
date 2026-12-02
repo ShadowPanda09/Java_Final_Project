@@ -8,10 +8,15 @@ public class property extends square{
     private int mortgage;
     private int position;
     private boolean isMortgaged = false;
+    private String name;
 
-    public property() {
-        this.type = "Property";
-        this.position = 0;
+    public property(int position, int cost, int[] posRent, int curRent, int mortgage, String name) {
+        this.position = position;
+        this.cost = cost;
+        this.posRent = posRent;
+        this.curRent = curRent;
+        this.mortgage = mortgage;
+        this.name = name;
     }
 
     public player getOwner() {
@@ -81,6 +86,13 @@ public class property extends square{
 
     public void tradeProperty(player owner){
         this.owner = owner;
+    }
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
     }
 
     

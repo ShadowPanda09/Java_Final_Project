@@ -155,6 +155,7 @@ public class player {
         if (money > property.getCost()){
             money -= property.getCost();
             properties.add(property);
+            property.setOwner(this);
         } else{
             System.out.print("You don't have enough money for that. You have " + money + " dollars");
         }
@@ -171,4 +172,6 @@ public class player {
             owner.setMoney(owner.getMoney() + rent);
         }
     }
+
+    
 }

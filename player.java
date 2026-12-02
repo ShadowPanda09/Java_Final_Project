@@ -102,7 +102,7 @@ public class player {
         return (int)(Math.random() * 6 + 1);
     }
     
-    public void Move(){
+    public boolean Move(){
         int die1 = this.rollDie();
         int die2 = this.rollDie();
         int move = die1 + die2;
@@ -118,11 +118,12 @@ public class player {
                 System.out.println("Uh Oh. Three in a row means YOU'RE GOING TO JAIL!");
             } else{
                 System.out.println("Roll again!");
-                this.Move();
+                return true;
             }
         } else{
             doubles = 0;
         }
+        return false;
     }
 
     public void tradeProp(player player, property property){

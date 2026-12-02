@@ -7,7 +7,6 @@ public class main {
         player p2 = null;
         player p3 = null;
         player p4 = null;
-        property Boardwalk = new property(39, 500, "Dark Blue", new int[] {50, 100, 200, 600, 1400, 1700, 2000}, 50, 200, 200);
         Scanner input = new Scanner(System.in);
         System.out.println("*-----------------------------*");
         System.out.println("--------M O N O P O L Y--------");
@@ -122,7 +121,6 @@ public class main {
         System.out.println(" ");
         System.out.println(" ");
 
-      input.close();
         actionSquares goSquare = new actionSquares(0, "Go", 200);
         property mediterraneanAvenue = new property(1, 60, "Brown", new int[] {2, 4, 10, 30, 90, 160, 250}, 2, 30, 50);
         actionSquares communityChestOne= new actionSquares(2, "Community Chest", 0);
@@ -181,16 +179,36 @@ public class main {
         board.add(chanceThree); board.add(parkPlace); board.add(luxuryTax); board.add(boardwalk);
         
 
-
-        while(!User.isBankrupt()){
-            User.Move();
-            for(int i = 0; i < board.size(); i++){
-                if(board.get(i).getPosition() == User.getPosition()){
-                    if (board.get(i) instanceof property){
-                        
+        try{
+            while(!User.isBankrupt()){
+                boolean again = User.Move();
+                for(int i = 0; i < board.size(); i++){
+                    if(board.get(i).getPosition() == User.getPosition()){
+                        if (board.get(i) instanceof property){
+                            property currentProperty = (property)(board.get(i));
+                            if(currentProperty.getOwner() == null){
+                                System.out.print("Would you like to purchase " + currentProperty.getName() + " for " + currentProperty.getCost() + " dollars?");
+                                if(input.next() == "Y"){
+                                    User.purchaseProperty(currentProperty);
+                                }
+                            } else{
+                                User.payRent(currentProperty.getCurRent(), currentProperty.getOwner());
+                            }
+                        }
+                        else{
+                            actionSquares currentSquare = (actionSquares)board.get(i);
+                            if(currentSquare.getActionType() == "Tax"){
+                                User.setMoney(User.getMoney() - currentSquare.getAmount());
+                            }
+                        }
                     }
                 }
+                if (again){
+                    continue;
+                }
+
             }
+        } catch (Exception e){
         }
     }
 }

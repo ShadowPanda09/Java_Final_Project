@@ -202,7 +202,7 @@ public class main {
                         if (board.get(i) instanceof property){
                             property currentProperty = (property)(board.get(i));
                             if(currentProperty.getOwner() == null){
-                                System.out.print("Would you like to purchase " + currentProperty.getName() + " for " + currentProperty.getCost() + " dollars?");
+                                System.out.print("Would you like to purchase " + currentProperty.getName() + " for " + currentProperty.getCost() + " dollars? (Y/N)");
                                 if(input.next().equals( "Y")){
                                     User.purchaseProperty(currentProperty);
                                     System.out.println("You bought " + currentProperty.getName() + ". You now have " + User.getMoney() + " dollars left.");

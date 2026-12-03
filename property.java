@@ -102,7 +102,4 @@ public class property extends square{
 /*
 to-do:
 getters and setters docs
-buying
-set owner
-changing level
 */

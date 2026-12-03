@@ -193,43 +193,29 @@ public class main {
         board.add(shortLineRailroad);
         board.add(chanceThree); board.add(parkPlace); board.add(luxuryTax); board.add(boardwalk);
         
+        //this is ai from claude
+        ArrayList<player> allPlayers = new ArrayList<>();
+        allPlayers.add(User);
+        allPlayers.add(p2);
+        if (p3 != null) allPlayers.add(p3);
+        if (p4 != null) allPlayers.add(p4);
+
+        monopolyGUI gui = new monopolyGUI(board, allPlayers);
 
         try{
             while(!User.isBankrupt()){
+                if (User.takeTurn(board)){
+                    gui.refresh();
+                    continue;
+                } else if(p2.aiTakeTurn(board)){
+                    if(p2.aiTakeTurn(board)){
 
-                System.out.println("*-----------------------------*");
-                System.out.println(User.getName() + "'s turn.\nBalance is: " + User.getMoney());
-                System.out.println("*-----------------------------*");
-                
-                boolean again = User.Move();
-                for(int i = 0; i < board.size(); i++){
-                    if(board.get(i).getPosition() == User.getPosition()){
-                        if (board.get(i) instanceof property){
-                            property currentProperty = (property)(board.get(i));
-                            if(currentProperty.getOwner() == null){
-                                System.out.print("Would you like to purchase " + currentProperty.getName() + " for " + currentProperty.getCost() + " dollars? (Y/N)");
-                                if(input.next().equals( "Y")){
-                                    User.purchaseProperty(currentProperty);
-                                    System.out.println("You bought " + currentProperty.getName() + ". You now have " + User.getMoney() + " dollars left.");
-                                }
-                            } else{
-                                User.payRent(currentProperty.getCurRent(), currentProperty.getOwner());
-                            }
-                        }
-                        else{
-                            actionSquares currentSquare = (actionSquares)board.get(i);
-                            if(currentSquare.getActionType() == "Tax"){
-                                User.setMoney(User.getMoney() - currentSquare.getAmount());
-                            }
-                        }
                     }
                 }
-                if (again){
-                    continue;
-                }
-
+                gui.refresh();
             }
         } catch (Exception e){
+            System.out.print(e);
         }
     }
 }

@@ -11,12 +11,7 @@ public class utilitesproperty extends property {
     private boolean isMortgaged = false;
 
     public utilitesproperty(int position, int cost, int[] posRent, int curRent, int mortgage, String name){
-        this.position = position;
-        this.cost = cost;
-        this.posRent = posRent;
-        this.curRent = curRent;
-        this.mortgage = mortgage;
-        this.name = name;
+        super(position, cost, posRent, curRent, mortgage, name);
     }
     
 }

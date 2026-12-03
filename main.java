@@ -196,6 +196,11 @@ public class main {
 
         try{
             while(!User.isBankrupt()){
+
+                System.out.println("*-----------------------------*");
+                System.out.println(User.getName() + "'s turn.\nBalance is: " + User.getMoney());
+                System.out.println("*-----------------------------*");
+                
                 boolean again = User.Move();
                 for(int i = 0; i < board.size(); i++){
                     if(board.get(i).getPosition() == User.getPosition()){

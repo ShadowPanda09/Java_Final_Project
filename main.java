@@ -180,18 +180,18 @@ public class main {
 
         ArrayList<square> board = new ArrayList<>();
         board.add(goSquare); board.add(mediterraneanAvenue); board.add(communityChestOne); board.add(balticAvenue); board.add(incomeTax);
-        //board.add(readingRailroad);
+        board.add(readingRailroad);
         board.add(orientalAvenue); board.add(chanceOne); board.add(vermontAvenue); board.add(connecticutAvenue); board.add(jailSquare);
-        board.add(stCharlesPlace); //board.add(electric); 
+        board.add(stCharlesPlace); board.add(electricCompany); 
         board.add(statesAvenue); board.add(virginiaAvenue);
-        //board.add(pennsylvaniaRailroad);
+        board.add(pennsylvaniaRailroad);
         board.add(stJamesPlace); board.add(communityChestTwo); board.add(tennesseeAvenue); board.add(newYorkAvenue); board.add(freeParking);
         board.add(kentuckyAvenue); board.add(chanceTwo); board.add(indianaAvenue); board.add(illinoisAvenue); 
-        //board.add(railroad3);
-        board.add(atlanticAvenue); board.add(ventnorAvenue); //board.add(water); 
+        board.add(bAndoRailroad);
+        board.add(atlanticAvenue); board.add(ventnorAvenue); board.add(waterWorks); 
         board.add(marvinGardens); board.add(goToJail);
         board.add(pacificAvenue); board.add(northCarolinaAvenue); board.add(communityChestThree); board.add(pennsylvaniaAvenue); 
-        //board.add(railroad4);
+        board.add(shortLineRailroad);
         board.add(chanceThree); board.add(parkPlace); board.add(luxuryTax); board.add(boardwalk);
         
 

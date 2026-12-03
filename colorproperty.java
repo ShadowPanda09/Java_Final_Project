@@ -19,26 +19,52 @@ public class colorproperty extends property {
         this.houseCost = houseCost;
     }
 
+    /**
+    * Description returns the color of the property
+    * @return the String color of the property
+    */
     public String getColor() {
         return color;
     }
 
+    /**
+    * Description sets the color of the property
+    * @param color the new String color of the property
+    */
     public void setColor(String color) {
         this.color = color;
     }
 
+    /**
+    * Description returns the level of the property
+    * Method is used to determine how many houses/hotels are on the property to determine rent
+    * @return the int level of the property
+    */
     public int getLevel() {
         return level;
     }
 
+    /**
+    * Description sets the level of the property 
+    * Method is used to increment the number of houses/hotels on the property to change the rent
+    * @param level the new int level of the property
+    */
     public void setLevel(int level) {
         this.level = level;
     }
 
+    /**
+    * Description returns the house cost of the property
+    * @return the int house cost of the property
+    */
     public int getHouseCost() {
         return houseCost;
     }
 
+    /**
+    * Description sets the house cost of the property
+    * @param houseCost the new int house cost of the property
+    */
     public void setHouseCost(int houseCost) {
         this.houseCost = houseCost;
     }

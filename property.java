@@ -1,4 +1,4 @@
-public class property extends square{
+public class property extends square implements Comparable<property> {
     private String type = "Property";
     private player owner;
     private int cost;
@@ -17,6 +17,11 @@ public class property extends square{
         this.curRent = curRent;
         this.mortgage = mortgage;
         this.name = name;
+    }
+
+    @Override
+    public int compareTo(property other) {
+        return Integer.compare(this.position, other.position);
     }
 
     /**
@@ -170,6 +175,4 @@ public class property extends square{
     public void setName(String name) {
         this.name = name;
     }
-
-    
 }

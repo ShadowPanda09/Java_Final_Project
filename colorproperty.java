@@ -1,3 +1,5 @@
+import java.util.Arrays;
+
 public class colorproperty extends property {
     private String type = "Color Property";
     private String name;
@@ -5,6 +7,7 @@ public class colorproperty extends property {
     private int cost;
     private int curRent;
     private int[] posRent =  new int[7];
+    private static final int arraySize = 7;
     private String color;
     private boolean monopoly;
     private int level;
@@ -67,6 +70,17 @@ public class colorproperty extends property {
     */
     public void setHouseCost(int houseCost) {
         this.houseCost = houseCost;
+    }
+
+    
+    /**
+    * Description sets the possible rents of the property
+    * method is used to set a new array of possible rents for the property array lenght has to be 7 for color properties
+    * @param posRent the new int array of possible rents of the property
+    */
+    @Override
+    public void setPosRent(int[] posRent) {
+        this.posRent = Arrays.copyOf(posRent, arraySize);
     }
 
 }

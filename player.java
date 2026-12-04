@@ -175,12 +175,12 @@ public class player {
         }
     }
 
-    public boolean takeTurn(ArrayList<square> board){
+    public boolean takeTurn(ArrayList<square> board, monopolyGUI gui){
         boolean again = this.Move();
-        System.out.print(this.name);
         Scanner input = new Scanner(System.in);
                 for(int i = 0; i < board.size(); i++){
                     if(board.get(i).getPosition() == this.getPosition()){
+                        gui.refresh();
                         if (board.get(i) instanceof property){
                             property currentProperty = (property)(board.get(i));
                             if(currentProperty.getOwner() == null){

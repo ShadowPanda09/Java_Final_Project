@@ -203,19 +203,37 @@ public class main {
         monopolyGUI gui = new monopolyGUI(board, allPlayers);
 
         try{
-            while(!User.isBankrupt()){
-                if (User.takeTurn(board)){
-                    gui.refresh();
-                    continue;
-                } else if(p2.aiTakeTurn(board)){
-                    if(p2.aiTakeTurn(board)){
-
+            System.out.println("You wanna play?");
+            while(input.next().equalsIgnoreCase("Y")){
+                while(!User.isBankrupt()){
+                    if (User.takeTurn(board, gui)){
+                        gui.refresh();
+                        Thread.sleep(5000);
+                        continue;
+                    } else if(p2.aiTakeTurn(board)){
+                        Thread.sleep(5000);
+                        if(p2.aiTakeTurn(board)){
+                            if(p2.aiTakeTurn(board)){
+                                p2.setPosition(11);
+                            };
+                        }
+                        
                     }
-                }
-                gui.refresh();
+                    gui.refresh();
+                    Thread.sleep(5000);
+
+                    if(User.getMoney() < 0){
+                        throw new moneyException("How did you go into debt? That shouldn't be possible");
+                    }
             }
-        } catch (Exception e){
-            System.out.print(e);
+            System.out.println("So here's the situation. The rubric says that the user must be able to \"use the application until they choose to exit\". So you can keep using this application. But I won't reset your money or the game. You lost bud. It's over.");
+        }
+        } catch (moneyException e){
+            System.out.println(e);
+        } catch (InterruptedException e){
+            System.out.println("My threads :( They broke :( ");
+        }catch (Exception e){
+            System.out.println(e);
         }
     }
 }

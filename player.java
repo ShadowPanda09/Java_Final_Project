@@ -107,10 +107,10 @@ public class player {
         int die2 = this.rollDie();
         int move = die1 + die2;
         position = (position + move)%40;
-        System.out.println("You rolled a " + move + "\nYour new position is " + position);
+        System.out.println(this.name + " rolled a " + move + "\n" + this.name + "\'s new position is " + position);
         if(die1 == die2){
             doubles++;
-            System.out.println("WOW! You rolled doubles! This is your " + doubles + " time rolling doubles in a row");
+            System.out.println("WOW! Doubles! This is the " + doubles + " time rolling doubles in a row");
             if(doubles == 3){
                 doubles = 0;
                 position = 10;
@@ -151,13 +151,15 @@ public class player {
         money += property.getMortgage();
     }
 
-    public void purchaseProperty(property property){
+    public boolean purchaseProperty(property property){
         if (money > property.getCost()){
             money -= property.getCost();
             properties.add(property);
             property.setOwner(this);
+            return true;
         } else{
-            System.out.print("You don't have enough money for that. You have " + money + " dollars");
+            System.out.println("You don't have enough money for that. You have " + money + " dollars");
+            return false;
         }
     }
 
@@ -171,6 +173,59 @@ public class player {
             money -= rent;
             owner.setMoney(owner.getMoney() + rent);
         }
+    }
+
+    public boolean takeTurn(ArrayList<square> board){
+        boolean again = this.Move();
+        System.out.print(this.name);
+        Scanner input = new Scanner(System.in);
+                for(int i = 0; i < board.size(); i++){
+                    if(board.get(i).getPosition() == this.getPosition()){
+                        if (board.get(i) instanceof property){
+                            property currentProperty = (property)(board.get(i));
+                            if(currentProperty.getOwner() == null){
+                                System.out.print("Would you like to purchase " + currentProperty.getName() + " for " + currentProperty.getCost() + " dollars?");
+                                if(input.next().equals( "Y")){
+                                    if(this.purchaseProperty(currentProperty))
+                                        System.out.println("You bought " + currentProperty.getName() + ". You now have " + this.getMoney() + " dollars left.");
+                                }
+                            } else{
+                                this.payRent(currentProperty.getCurRent(), currentProperty.getOwner());
+                            }
+                        }
+                        else{
+                            actionSquares currentSquare = (actionSquares)board.get(i);
+                            if(currentSquare.getActionType() == "Tax"){
+                                this.setMoney(this.getMoney() - currentSquare.getAmount());
+                            }
+                        }
+                    }
+                }
+            return again;
+    }
+
+    public boolean aiTakeTurn(ArrayList<square> board){
+        boolean again = this.Move();
+                for(int i = 0; i < board.size(); i++){
+                    if(board.get(i).getPosition() == this.getPosition()){
+                        if (board.get(i) instanceof property){
+                            property currentProperty = (property)(board.get(i));
+                            if(currentProperty.getOwner() == null){
+                                    this.purchaseProperty(currentProperty);
+                                    System.out.println(this.name + " bought " + currentProperty.getName() + "." + this.name + " now has " + this.getMoney() + " dollars left.");
+                            } else{
+                                this.payRent(currentProperty.getCurRent(), currentProperty.getOwner());
+                            }
+                        }
+                        else{
+                            actionSquares currentSquare = (actionSquares)board.get(i);
+                            if(currentSquare.getActionType() == "Tax"){
+                                this.setMoney(this.getMoney() - currentSquare.getAmount());
+                            }
+                        }
+                    }
+                }
+            return again;
     }
 
     

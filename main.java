@@ -214,10 +214,9 @@ public class main {
                         Thread.sleep(5000);
                         if(p2.aiTakeTurn(board)){
                             if(p2.aiTakeTurn(board)){
-                                p2.setPosition(11);
+                                p2.setPosition(10);
                             };
                         }
-                        
                     }
                     gui.refresh();
                     Thread.sleep(5000);

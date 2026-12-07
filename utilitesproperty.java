@@ -26,5 +26,15 @@ public class utilitesproperty extends property {
     public void setPosRent(int[] posRent) {
         this.posRent = Arrays.copyOf(posRent, arraySize);
     }
+
+    //needs to be overridden because the curRent is calculated based on the dice roll and the number of utilities owned by the player
+    /**
+    * Description sets the current rent of the property
+    * @param curRent the new int current rent of the property
+    */
+    @Override 
+    public void setCurRent(int curRent) {
+        this.curRent = curRent;
+    }
     
 }

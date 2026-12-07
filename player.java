@@ -177,7 +177,6 @@ public class player {
 
     public boolean takeTurn(ArrayList<square> board){
         boolean again = this.Move();
-        System.out.print(this.name);
         Scanner input = new Scanner(System.in);
                 for(int i = 0; i < board.size(); i++){
                     if(board.get(i).getPosition() == this.getPosition()){
@@ -185,7 +184,7 @@ public class player {
                             property currentProperty = (property)(board.get(i));
                             if(currentProperty.getOwner() == null){
                                 System.out.print("Would you like to purchase " + currentProperty.getName() + " for " + currentProperty.getCost() + " dollars?");
-                                if(input.next().equals( "Y")){
+                                if(input.next().equalsIgnoreCase("Y")){
                                     if(this.purchaseProperty(currentProperty))
                                         System.out.println("You bought " + currentProperty.getName() + ". You now have " + this.getMoney() + " dollars left.");
                                 }
@@ -212,7 +211,7 @@ public class player {
                             property currentProperty = (property)(board.get(i));
                             if(currentProperty.getOwner() == null){
                                     this.purchaseProperty(currentProperty);
-                                    System.out.println(this.name + " bought " + currentProperty.getName() + "." + this.name + " now has " + this.getMoney() + " dollars left.");
+                                    System.out.println(this.name + " bought " + currentProperty.getName() + ". " + this.name + " now has " + this.getMoney() + " dollars left.");
                             } else{
                                 this.payRent(currentProperty.getCurRent(), currentProperty.getOwner());
                             }

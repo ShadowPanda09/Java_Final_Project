@@ -185,7 +185,7 @@ public class player {
                             property currentProperty = (property)(board.get(i));
                             if(currentProperty.getOwner() == null){
                                 System.out.print("Would you like to purchase " + currentProperty.getName() + " for " + currentProperty.getCost() + " dollars?");
-                                if(input.next().equals( "Y")){
+                                if(input.next().equalsIgnoreCase("Y")){
                                     if(this.purchaseProperty(currentProperty))
                                         System.out.println("You bought " + currentProperty.getName() + ". You now have " + this.getMoney() + " dollars left.");
                                 }

@@ -1,5 +1,6 @@
 import java.util.Scanner;
 import java.util.ArrayList;
+import java.util.*;
 
 public class main {
     public static void main(String[] args) {
@@ -201,11 +202,19 @@ public class main {
         if (p4 != null) allPlayers.add(p4);
 
         monopolyGUI gui = new monopolyGUI(board, allPlayers);
+        saveProgress.loadPlayer(User.getName(), User, board);
+        gui.refresh();
 
         try{
             System.out.println("You wanna play?");
             while(input.next().equalsIgnoreCase("Y")){
                 while(!User.isBankrupt()){
+                    System.out.print("Enter 1 to Roll or 2 to Save & Exit: ");
+                    if (input.next().equals("2")) {
+                        saveProgress.savePlayer(User.getName(), User);
+                        System.out.println("Saved and closing");
+                        return;
+                    }
                     if (User.takeTurn(board, gui)){
                         gui.refresh();
                         Thread.sleep(5000);

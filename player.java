@@ -355,6 +355,4 @@ public class player {
                 }
             return again;
     }
-
-    
 }

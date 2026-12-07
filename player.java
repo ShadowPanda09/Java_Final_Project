@@ -212,7 +212,7 @@ public class player {
                             property currentProperty = (property)(board.get(i));
                             if(currentProperty.getOwner() == null){
                                     this.purchaseProperty(currentProperty);
-                                    System.out.println(this.name + " bought " + currentProperty.getName() + "." + this.name + " now has " + this.getMoney() + " dollars left.");
+                                    System.out.println(this.name + " bought " + currentProperty.getName() + ". " + this.name + " now has " + this.getMoney() + " dollars left.");
                             } else{
                                 this.payRent(currentProperty.getCurRent(), currentProperty.getOwner());
                             }

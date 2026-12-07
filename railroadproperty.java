@@ -1,3 +1,5 @@
+import java.util.Arrays;
+
 public class railroadproperty extends property {
     private String type = "Railroad Property";
     private String name;
@@ -5,6 +7,7 @@ public class railroadproperty extends property {
     private int cost;
     private int curRent;
     private int[] posRent = new int[4];
+    private static final int arraySize = 4;
     private boolean monopoly;
     private int mortgage;
     private int position;
@@ -12,5 +15,15 @@ public class railroadproperty extends property {
 
     public railroadproperty(int position, int cost, int[] posRent, int curRent, int mortgage, String name){
         super(position, cost, posRent, curRent, mortgage, name);
+    }
+
+    /**
+    * Description sets the possible rents of the property
+    * method is used to set a new array of possible rents for the property array lenght has to be 4 for railroad properties
+    * @param posRent the new int array of possible rents of the property
+    */
+    @Override
+    public void setPosRent(int[] posRent) {
+        this.posRent = Arrays.copyOf(posRent, arraySize);
     }
 }

@@ -227,6 +227,7 @@ public class main {
             }
             System.out.println("So here's the situation. The rubric says that the user must be able to \"use the application until they choose to exit\". So you can keep using this application. But I won't reset your money or the game. You lost bud. It's over.");
         }
+        System.out.println("Thanks for playing!");
         } catch (moneyException e){
             System.out.println(e);
         } catch (InterruptedException e){

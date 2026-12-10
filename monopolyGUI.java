@@ -1,12 +1,12 @@
 /*
-This WHOLE file is written completely by Claude
+This WHOLE file is Claude carried - most of it is pretty much written by claude. Very few changes
 */
 
 
-import javax.swing.*;
 import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
+import javax.swing.*;
 
 /**
  * Simple Swing window that draws the Monopoly board and shows each player

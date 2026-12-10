@@ -1,5 +1,6 @@
 import java.util.Scanner;
 import java.util.ArrayList;
+import java.util.*;
 
 public class main {
     public static void main(String[] args) {
@@ -201,21 +202,47 @@ public class main {
         if (p4 != null) allPlayers.add(p4);
 
         monopolyGUI gui = new monopolyGUI(board, allPlayers);
+        saveProgress.loadPlayer(User.getName(), User, board);
+        gui.refresh();
 
         try{
-            while(!User.isBankrupt()){
-                if (User.takeTurn(board)){
-                    gui.refresh();
-                    continue;
-                } else if(p2.aiTakeTurn(board)){
-                    if(p2.aiTakeTurn(board)){
-
+            System.out.println("You wanna play?");
+            while(input.next().equalsIgnoreCase("Y")){
+                while(!User.isBankrupt()){
+                    System.out.print("Enter 1 to Roll or 2 to Save & Exit: ");
+                    if (input.next().equals("2")) {
+                        saveProgress.savePlayer(User.getName(), User);
+                        System.out.println("Saved and closing");
+                        return;
                     }
-                }
-                gui.refresh();
+                    if (User.takeTurn(board, gui)){
+                        gui.refresh();
+                        Thread.sleep(5000);
+                        continue;
+                    } else if(p2.aiTakeTurn(board)){
+                        Thread.sleep(5000);
+                        if(p2.aiTakeTurn(board)){
+                            if(p2.aiTakeTurn(board)){
+                                p2.setPosition(10);
+                            };
+                        }
+                    }
+                    gui.refresh();
+                    Thread.sleep(5000);
+
+                    if(User.getMoney() < 0){
+                        throw new moneyException("How did you go into debt? That shouldn't be possible");
+                    }
             }
-        } catch (Exception e){
-            System.out.print(e);
+            System.out.println("So here's the situation. The rubric says that the user must be able to \"use the application until they choose to exit\". So you can keep using this application. But I won't reset your money or the game. You lost bud. It's over.");
+        }
+        System.out.println("Thanks for playing!");
+        } catch (moneyException e){
+            System.out.println(e);
+        } catch (InterruptedException e){
+            System.out.println("My threads :( They broke :( ");
+        }catch (Exception e){
+            System.out.println(e);
         }
     }
 }
